@@ -53,4 +53,26 @@ npm run build
 
 You can preview the production build with `npm run preview`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Deploying to GitHub Pages
+
+This project is published with the default GitHub Actions **"Static HTML"** workflow
+(`.github/workflows/static.yml`). That workflow has no build step — it uploads the
+repository itself as the site — so the prerendered output is committed at the
+repository root (`index.html`, `_app/`, …).
+
+To publish changes:
+
+```sh
+npm run deploy # build the site and copy the static output to the repo root
+```
+
+Then commit everything (including the generated files at the root) and push to
+`main`. The workflow deploys the repository contents to GitHub Pages.
+
+One-time setup: in the repository settings, set **Pages → Source** to
+**GitHub Actions**.
+
+> Note: the app uses [adapter-static](https://svelte.dev/docs/kit/adapter-static)
+> with `prerender = true` (see `src/routes/+layout.ts`), so the entire site is
+> plain static files. Asset URLs are relative, so it also works under a subpath
+> like `https://liam-h.github.io/diftar/`.
